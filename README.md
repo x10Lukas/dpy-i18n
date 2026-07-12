@@ -5,7 +5,7 @@ Auto-translating i18n for discord.py. Write translation keys — they get resolv
 ## Installation
 
 ```bash
-pip install -e .
+pip install dpy-i18n.
 ```
 
 ## Setup (main.py)
