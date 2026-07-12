@@ -4,4 +4,4 @@ from .patch import apply_patches
 from .translator import I18nTranslator
 
 __all__ = ["I18n", "I18nBot", "I18nCog", "I18nTranslator", "apply_patches", "t"]
-__version__ = "0.0.2"
+__version__ = "0.0.3"

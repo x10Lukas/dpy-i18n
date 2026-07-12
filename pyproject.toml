@@ -8,6 +8,12 @@ description = "Auto-translating i18n for discord.py — just write keys, strings
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+]
 dependencies = [
     "discord.py>=2.3",
     "PyYAML>=6.0",
