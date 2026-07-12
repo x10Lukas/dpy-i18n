@@ -1,0 +1,13 @@
+__pyache__/
+.idea/
+venv/
+.env
+
+# Packaging
+biult/
+dist/
+*.egg-info/
+*.egg
+
+# Sphix
+docs/_build
