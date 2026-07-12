@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "discord-i18n"
+version = "3.0.0"
+description = "Auto-translating i18n for discord.py — just write keys, strings translate themselves"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "discord.py>=2.3",
+    "PyYAML>=6.0",
+]
+
+dynamic = ["version"]
+
+[tool.setuptools.dynamic]
+version = { attr = "discord_i18n.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["discord_i18n*"]

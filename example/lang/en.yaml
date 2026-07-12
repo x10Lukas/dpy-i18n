@@ -1,0 +1,5 @@
+embed:
+  test:
+    title: "🇬🇧 Test Embed"
+    description: "This is an English test embed."
+    footer: "English"
