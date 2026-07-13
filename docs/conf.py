@@ -16,16 +16,11 @@ sys.path.insert(0, os.path.abspath('../'))
 
 # Avoid importing package modules (which require runtime deps like discord)
 # during docs build: read __version__ from source instead.
-def _read_version() -> str:
-    init_file = Path(__file__).resolve().parent.parent / "discord_i18n" / "__init__.py"
-    text = init_file.read_text(encoding="utf-8")
-    m = re.search(r'__version__\s*=\s*"([^"]+)"', text)
-    return m.group(1) if m else "0.0.0"
 
 project = 'dpy-i18n'
 copyright = f'{date.today().year}, Lukas9627'
 author = 'Lukas9627'
-release = _read_version()
+release = '0.0.4'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
