@@ -1,0 +1,48 @@
+name: Publish to PyPI
+
+# Uses trusted publishing, so no API token is needed:
+# https://docs.pypi.org/trusted-publishers/
+on:
+  release:
+    types: [ published ]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: pip install build .
+
+      - name: Check that the release tag matches the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import discord_i18n; print(discord_i18n.__version__)")
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::The release tag is $TAG, but the version is $version"
+            exit 1
+          fi
+
+      - name: Test
+        run: python -m unittest discover tests
+
+      - name: Build
+        run: python -m build
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
