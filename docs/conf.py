@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.abspath('../'))
 project = 'dpy-i18n'
 copyright = f'{date.today().year}, Lukas9627'
 author = 'Lukas9627'
-release = '0.0.4'
+release = '0.0.5'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
