@@ -110,9 +110,7 @@ class I18n:
         else:
             # Replace {some.dotted.key} patterns inline
             def replace_key(m: re.Match) -> str:
-                candidate = m.group(1)
-                result = self.get(locale, candidate, fallback=None)
-                return result if result is not None else m.group(0)
+                return self.get(locale, m.group(1), fallback=m.group(0))
 
             resolved = re.sub(r"\{([a-z][a-z0-9_.]*)\}", replace_key, text)
 

@@ -30,7 +30,8 @@ class Bot(I18nBot):
 
     async def setup_hook(self):
         await self.load_extension("cogs.test")
-        await super().setup_hook()  # registers translator + syncs tree
+        await super().setup_hook()  # registers translator
+        await self.tree.sync()
 
 
 if __name__ == "__main__":
@@ -47,7 +48,7 @@ if __name__ == "__main__":
 ```python
 import discord
 from discord import app_commands
-from discord_i18n import I18nCog
+from discord_i18n import I18nCog, t
 
 
 class MyCog(I18nCog):
@@ -97,6 +98,9 @@ Usage:
 ```python
 await interaction.response.send_message("welcome.message", user=interaction.user.mention)
 ```
+
+Variables also work in embeds, button labels and select placeholders. They cannot have the name of a
+parameter of the discord.py method, such as `content` or `view`.
 
 ## Translation Files
 

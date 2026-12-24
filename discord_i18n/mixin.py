@@ -43,6 +43,6 @@ class I18nBotMixin:
 
         :param sync: Whether to call ``tree.sync()`` afterwards.
         """
-        await self.tree.set_translator(I18nTranslator(self.i18n))  # type: ignore[attr-defined]
+        await self.tree.set_translator(I18nTranslator())  # type: ignore[attr-defined]
         if sync:
             await self.tree.sync()  # type: ignore[attr-defined]
